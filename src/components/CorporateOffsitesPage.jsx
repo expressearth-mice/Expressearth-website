@@ -386,6 +386,15 @@ function CorporateOffsitesPage() {
                 group's requirements. Contact us to discuss your team's brief.
               </p>
 
+              <h3 className="h3">Estimate Your Offsite Budget</h3>
+              <p className="p">
+                Compare starting costs by group size, destination considerations
+                and the planning details your HR or admin team will need.
+              </p>
+              <a className="custom-button-link" href="/corporate-offsite-budget-guide.html">
+                Use the Corporate Offsite Budget Calculator
+              </a>
+
               <h3 className="h3">Let’s Plan Your Next Offsite</h3>
 
               <p className="p muted">

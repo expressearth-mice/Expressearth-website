@@ -11,15 +11,49 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 import { Country } from "country-state-city";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import ReCAPTCHA from "react-google-recaptcha"; // Import reCAPTCHA
 import "./ContactForm.css";
 import axiosInstance from "../api/axios";
 
+const OFFSITE_DESTINATIONS = [
+  "Undecided", "Mussoorie", "Jim Corbett", "Jaipur", "Pushkar",
+  "Nainital", "Dharamshala", "Shimla", "Kasauli", "Kufri", "Manali",
+];
+
+// Only non-personal, validated calculator inputs cross the page boundary.
+export function getOffsiteGuideBrief(search) {
+  const params = new URLSearchParams(search);
+  if (params.get("source") !== "offsite-budget-guide") return {};
+  const guests = Number(params.get("guests"));
+  const provision = Number(params.get("provision"));
+  const destination = params.get("destination");
+  if (!params.has("guests") || !params.has("provision") ||
+      !Number.isInteger(guests) || guests < 40 || guests > 100 ||
+      !Number.isInteger(provision) || provision < 0 || provision > 100000 ||
+      provision % 500 !== 0 || !OFFSITE_DESTINATIONS.includes(destination)) return {};
+  const estimate = guests * (7000 + provision);
+  return {
+    event_type: "Other",
+    country: "India",
+    attendees: guests < 50 ? "10-50" : "50-100",
+    requirements: [
+      "Source: corporate offsite budget guide",
+      "Event: 1 night / 2 days corporate offsite",
+      "Participants: " + guests,
+      "Departure: Delhi NCR",
+      "Preferred destination: " + destination,
+      "Additional planning provision/person: ₹" + provision.toLocaleString("en-IN"),
+      "Illustrative starting budget: ₹" + estimate.toLocaleString("en-IN") + " (taxes extra; requires confirmed quotation)",
+    ].join("\n"),
+  };
+}
+
 const ContactForm = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     full_name: "",
     company_name: "",
     email: "",
@@ -29,7 +63,8 @@ const ContactForm = () => {
     attendees: "",
     event_date: "",
     requirements: "",
-  });
+    ...getOffsiteGuideBrief(location.search),
+  }));
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);

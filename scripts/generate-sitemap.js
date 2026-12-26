@@ -31,6 +31,7 @@ const STATIC_ROUTES = [
   { path: "/Gifting", changefreq: "monthly", priority: "0.7" },
   { path: "/dealermeet", changefreq: "monthly", priority: "0.6" },
   { path: "/corporateoffsites", changefreq: "monthly", priority: "0.6" },
+  { path: "/corporate-offsite-budget-guide.html", changefreq: "monthly", priority: "0.7" },
   { path: "/internationalgrouptravel", changefreq: "monthly", priority: "0.6" },
   { path: "/r&rplanning", changefreq: "monthly", priority: "0.6" },
   { path: "/conferencemanagement", changefreq: "monthly", priority: "0.6" },
